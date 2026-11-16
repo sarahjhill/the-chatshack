@@ -122,6 +122,58 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.65 0.14 65);
 }
+/* ----------------------------------------------------------------------
+   Dark-mode catch-up for hardcoded brand colors.
+   Most of the site's components use fixed hex colors (bg-white,
+   bg-[#f5f0e8], text-[#1a3a2a], etc.) rather than the --background /
+   --foreground theme variables above, since the site was designed once,
+   in its light "forest cabin" look. Rather than rewriting colors across
+   every page/component file, this block remaps the handful of recurring
+   literal utility classes to sensible dark equivalents whenever the
+   .dark class is active, so the whole site adapts consistently.
+   Small circular logo/avatar backgrounds (bg-white + rounded-full) are
+   left alone on purpose - logos are designed to sit on a white chip
+   regardless of theme. Brand green buttons/accents are left alone too;
+   they already read fine on a dark background.
+   ---------------------------------------------------------------------- */
+.dark .bg-white:not(.rounded-full) {
+  background-color: var(--card);
+}
+.dark .bg-\[\#f5f0e8\],
+.dark .bg-\[\#e8f5ee\] {
+  background-color: var(--card);
+}
+.dark .bg-\[\#e7ddc9\] {
+  background-color: var(--muted);
+}
+.dark .text-\[\#1a3a2a\] {
+  color: var(--foreground);
+}
+.dark .text-\[\#4a4a4a\],
+.dark .text-\[\#3a3a3a\] {
+  color: oklch(0.78 0.02 90);
+}
+.dark .text-\[\#6a6a6a\] {
+  color: oklch(0.68 0.02 90);
+}
+.dark .text-\[\#0b2a1d\] {
+  color: var(--foreground);
+}
+.dark .text-\[\#046b7d\] {
+  color: oklch(0.7 0.1 210);
+}
+.dark .border-amber-100,
+.dark .border-amber-200,
+.dark .border-amber-300,
+.dark .border-amber-400,
+.dark .border-amber-700,
+.dark .border-\[\#e7ddc9\] {
+  border-color: oklch(0.55 0.1 70 / 35%);
+}
+.dark .bg-amber-100 {
+  background-color: oklch(0.3 0.06 70 / 40%);
+}
+
 
 @layer base {
   * {

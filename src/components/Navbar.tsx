@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, MessageCircle, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils.ts";
+import ThemeToggle from "@/components/ThemeToggle.tsx";
 import { useSiteSettings } from "@/lib/pageContent.ts";
 
 const WOOD_BG = "/images/wood-bg.jpg";
@@ -85,34 +86,38 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-1 bg-black/25 rounded-full px-2 py-1">
-            {navItems.map((item) =>
-              item.children ? (
-                <DropdownNav key={item.label} item={item} active={isActive(item)} />
-              ) : (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className={cn(
-                    "px-3 py-1.5 rounded font-bold text-sm transition-colors",
-                    isActive(item)
-                      ? "text-amber-300 underline underline-offset-4 decoration-2"
-                      : "text-white hover:text-amber-300"
-                  )}
-                  style={{ textShadow: "0 1px 4px rgba(0,0,0,0.7)" }}
-                >
-                  {item.label}
-                </Link>
-              )
-            )}
-            <Link
-              to="/support"
-              className="ml-4 bg-[#1a7a4a] hover:bg-[#156039] text-white font-bold px-5 py-2 rounded-full flex items-center gap-2 text-sm transition-colors shadow-md"
-            >
-              <MessageCircle className="w-4 h-4" />
-              I NEED SUPPORT
-            </Link>
-          </nav>
+          <div className="hidden lg:flex items-center gap-3">
+            <nav className="flex items-center gap-1 bg-black/25 rounded-full px-2 py-1">
+              {navItems.map((item) =>
+                item.children ? (
+                  <DropdownNav key={item.label} item={item} active={isActive(item)} />
+                ) : (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={cn(
+                      "px-3 py-1.5 rounded font-bold text-sm transition-colors",
+                      isActive(item)
+                        ? "text-amber-300 underline underline-offset-4 decoration-2"
+                        : "text-white hover:text-amber-300"
+                    )}
+                    style={{ textShadow: "0 1px 4px rgba(0,0,0,0.7)" }}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              )}
+              <Link
+                to="/support"
+                className="ml-4 bg-[#1a7a4a] hover:bg-[#156039] text-white font-bold px-5 py-2 rounded-full flex items-center gap-2 text-sm transition-colors shadow-md"
+              >
+                <MessageCircle className="w-4 h-4" />
+                I NEED SUPPORT
+              </Link>
+            </nav>
+
+            <ThemeToggle />
+          </div>
 
           {/* Mobile menu button */}
           <button
@@ -127,6 +132,10 @@ export default function Navbar() {
         {/* Mobile menu */}
         {mobileOpen && (
           <div className="lg:hidden pb-4 border-t border-white/20 pt-3 space-y-1">
+            <div className="flex items-center justify-between px-4 py-2">
+              <span className="text-sm font-semibold text-white/90">Light / Dark mode</span>
+              <ThemeToggle />
+            </div>
             {navItems.map((item) =>
               item.children ? (
                 <div key={item.label}>
