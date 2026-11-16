@@ -4,7 +4,17 @@ from django.shortcuts import redirect
 from unfold.admin import ModelAdmin, StackedInline
 from unfold.contrib.forms.widgets import WysiwygWidget
 
-from .models import ContentBlock, HomePageContent, ListItem, PageHero, Partner, SiteSettings
+from .models import (
+    Announcement,
+    ContentBlock,
+    HomePageContent,
+    ListItem,
+    PageHero,
+    Partner,
+    SiteSettings,
+    TimelineImage,
+    TimelineStop,
+)
 
 
 class HomePageContentForm(forms.ModelForm):
@@ -130,14 +140,92 @@ class PageHeroAdmin(ModelAdmin):
     def has_delete_permission(self, request, obj=None):
         return False
 
+class PartnerForm(forms.ModelForm):
+    """Uses a WYSIWYG (rich text) editor for the intro, so Scott can bold
+    text or add a link without writing any HTML."""
+
+    class Meta:
+        model = Partner
+        fields = "__all__"
+        widgets = {"intro": WysiwygWidget}
+
+
 @admin.register(Partner)
 class PartnerAdmin(ModelAdmin):
     """Partners shown in the sliding row on the homepage and the
     Partners & Resources page. Order controls the sequence; untick
     "Is active" to hide one without deleting it."""
 
+    form = PartnerForm
     list_display = ["order", "name", "is_active"]
     list_display_links = ["name"]
     list_editable = ["order", "is_active"]
     fields = ["name", "logo", "logo_url", "url", "link_label", "intro", "order", "is_active"]
+
+
+class AnnouncementForm(forms.ModelForm):
+    """Uses a WYSIWYG (rich text) editor for the announcement text."""
+
+    class Meta:
+        model = Announcement
+        fields = "__all__"
+        widgets = {"body": WysiwygWidget}
+
+
+@admin.register(Announcement)
+class AnnouncementAdmin(ModelAdmin):
+    """Announcements shown in the sidebar on the Events & Groups page
+    (e.g. Scarborough, Sheffield). Order controls the sequence; untick
+    "Is active" to hide one without deleting it."""
+
+    form = AnnouncementForm
+    list_display = ["order", "place", "status", "is_active"]
+    list_display_links = ["place"]
+    list_editable = ["order", "is_active"]
+    fields = ["place", "status", "poster", "body", "order", "is_active"]
+
+
+class TimelineStopForm(forms.ModelForm):
+    """Uses a WYSIWYG (rich text) editor for the description."""
+
+    class Meta:
+        model = TimelineStop
+        fields = "__all__"
+        widgets = {"body": WysiwygWidget}
+
+
+class TimelineImageInline(StackedInline):
+    model = TimelineImage
+    extra = 0
+    fields = ["image", "alt", "order"]
+    verbose_name = "Photo"
+    verbose_name_plural = "Photos for this entry"
+
+
+@admin.register(TimelineStop)
+class TimelineStopAdmin(ModelAdmin):
+    """The "A Week With The ChatShack" timeline on the Events & Groups
+    page. Order controls the sequence; untick "Is active" to hide one
+    without deleting it. Add photos for this entry at the bottom of the
+    page."""
+
+    form = TimelineStopForm
+    list_display = ["order", "title", "tag", "is_active"]
+    list_display_links = ["title"]
+    list_editable = ["order", "is_active"]
+    fields = [
+        "tag",
+        "title",
+        "icon",
+        "location",
+        "body",
+        "link_label",
+        "link_url",
+        "video",
+        "video_poster",
+        "video_label",
+        "order",
+        "is_active",
+    ]
+    inlines = [TimelineImageInline]
 

@@ -2,14 +2,26 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import ContentBlock, HomePageContent, ListItem, PAGE_CHOICES, PageHero, Partner, SiteSettings
+from .models import (
+    Announcement,
+    ContentBlock,
+    HomePageContent,
+    ListItem,
+    PAGE_CHOICES,
+    PageHero,
+    Partner,
+    SiteSettings,
+    TimelineStop,
+)
 from .serializers import (
+    AnnouncementSerializer,
     ContentBlockSerializer,
     HomePageContentSerializer,
     ListItemSerializer,
     PageHeroSerializer,
     PartnerSerializer,
     SiteSettingsSerializer,
+    TimelineStopSerializer,
 )
 
 VALID_PAGE_KEYS = {key for key, _ in PAGE_CHOICES}
@@ -78,3 +90,25 @@ class PartnerListView(APIView):
     def get(self, request):
         partners = Partner.objects.filter(is_active=True).order_by("order", "name")
         return Response(PartnerSerializer(partners, many=True, context={"request": request}).data)
+
+
+class AnnouncementListView(APIView):
+    """GET /api/announcements/ - active announcements for the Events &
+    Groups page sidebar, in order."""
+
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        items = Announcement.objects.filter(is_active=True).order_by("order", "place")
+        return Response(AnnouncementSerializer(items, many=True, context={"request": request}).data)
+
+
+class TimelineListView(APIView):
+    """GET /api/timeline/ - the active "A Week With The ChatShack" entries,
+    in order."""
+
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        items = TimelineStop.objects.filter(is_active=True).order_by("order", "title").prefetch_related("images")
+        return Response(TimelineStopSerializer(items, many=True, context={"request": request}).data)

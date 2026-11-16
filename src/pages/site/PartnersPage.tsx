@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { Users, Brain, Stethoscope, Activity, Dumbbell, Home, Banknote, RefreshCw, UsersRound, ShieldCheck } from "lucide-react";
+import { Users, Brain, Stethoscope, Activity, Dumbbell, Home, Banknote, RefreshCw, UsersRound, ShieldCheck, ExternalLink, AlertTriangle } from "lucide-react";
 import PartnerApplicationForm from "@/components/PartnerApplicationForm.tsx";
+import FirstContactForm from "@/components/FirstContactForm.tsx";
 import PageHero from "@/components/PageHero.tsx";
 import { usePageContent, block, items } from "@/lib/pageContent.ts";
 import RichText from "@/components/RichText.tsx";
@@ -44,8 +45,83 @@ export default function PartnersPage() {
 
       <section className="bg-white py-14">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 mb-14">
-            <div>
+          <div className="grid md:grid-cols-3 gap-10 mb-14 items-start">
+            <aside className="md:col-span-1 space-y-6">
+              <div className="bg-[#e8f5ee] border-l-4 border-[#1a7a4a] rounded-r-xl p-6 md:p-8">
+                {principle?.body ? (
+                  <RichText html={principle.body} className="text-[#4a4a4a]" />
+                ) : (
+                  <p className="text-[#4a4a4a]">
+                    Our model is built around one simple principle:{" "}
+                    <span className="font-bold text-[#1a7a4a]">
+                      if The ChatShack can't provide the support someone needs directly, we'll do our best to
+                      connect them with a partner who can.
+                    </span>
+                  </p>
+                )}
+              </div>
+
+              <div className="bg-[#e8f5ee] border-l-4 border-[#1a7a4a] rounded-r-xl p-6 md:p-8">
+                <h3 className="font-black text-[#1a3a2a] mb-4">Resources</h3>
+                <ul className="space-y-4">
+                  <li>
+                    <a
+                      href="https://bem-crisis.app/express"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-start gap-3"
+                    >
+                      <img
+                        src="/images/partners/behind-every-mask.webp"
+                        alt=""
+                        className="w-10 h-10 rounded-full object-cover bg-white border border-amber-200 flex-shrink-0"
+                      />
+                      <span>
+                        <span className="block font-bold text-[#1a3a2a] group-hover:underline">
+                          Draw, colour and tell us how you feel
+                        </span>
+                        <span className="text-sm text-[#4a4a4a] inline-flex items-center gap-1">
+                          bem-crisis.app <ExternalLink className="w-3 h-3" />
+                        </span>
+                      </span>
+                    </a>
+                    <a
+                      href="https://bem-crisis.app/emergency"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white rounded-lg p-3 transition-colors"
+                    >
+                      <AlertTriangle className="w-5 h-5 flex-shrink-0" />
+                      <span className="font-black text-sm">Immediate danger — live location alert</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://roomc.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-start gap-3"
+                    >
+                      <img
+                        src="/images/partners/roomc.webp"
+                        alt=""
+                        className="w-10 h-10 rounded-full object-cover bg-white border border-amber-200 flex-shrink-0"
+                      />
+                      <span>
+                        <span className="block font-bold text-[#1a3a2a] group-hover:underline">
+                          Manage housing and connect people
+                        </span>
+                        <span className="text-sm text-[#4a4a4a] inline-flex items-center gap-1">
+                          roomc.app <ExternalLink className="w-3 h-3" />
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </aside>
+
+            <div className="md:col-span-2">
               <h2 className="text-2xl font-black text-[#1a3a2a] mb-3">{intro?.heading || "Support Built Around People"}</h2>
               {intro?.body ? (
                 <RichText html={intro.body} className="text-[#4a4a4a] mb-2" />
@@ -68,39 +144,25 @@ export default function PartnersPage() {
                   </p>
                 </>
               )}
-            </div>
 
-            <div className="bg-[#e8f5ee] border-l-4 border-[#1a7a4a] rounded-r-xl p-6 md:p-8 h-fit flex items-center">
-              {principle?.body ? (
-                <RichText html={principle.body} className="text-[#4a4a4a]" />
-              ) : (
-                <p className="text-[#4a4a4a]">
-                  Our model is built around one simple principle:{" "}
-                  <span className="font-bold text-[#1a7a4a]">
-                    if The ChatShack can't provide the support someone needs directly, we'll do our best to
-                    connect them with a partner who can.
-                  </span>
-                </p>
-              )}
+              <h2 className="text-xl font-black text-[#1a3a2a] mb-4 mt-8">Where we can signpost you</h2>
+              <Marquee
+                className="min-w-0"
+                items={categories}
+                getKey={(cat) => cat.label}
+                label="Where we can signpost you"
+                duration={35}
+                renderItem={(cat) => (
+                  <div className="w-36 h-28 bg-[#f5f0e8] rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm border border-amber-200">
+                    <div className="w-10 h-10 bg-[#1a7a4a]/10 rounded-full flex items-center justify-center mb-2">
+                      <cat.icon className="w-5 h-5 text-[#1a7a4a]" />
+                    </div>
+                    <span className="text-xs font-bold text-[#1a3a2a] text-center whitespace-pre-line leading-tight">{cat.label}</span>
+                  </div>
+                )}
+              />
             </div>
           </div>
-
-          <h2 className="text-2xl font-black text-[#1a3a2a] mb-4 text-center">Where we can signpost you</h2>
-          <Marquee
-            items={categories}
-            getKey={(cat) => cat.label}
-            label="Where we can signpost you"
-            duration={35}
-            className="mb-12"
-            renderItem={(cat) => (
-              <div className="w-36 h-28 bg-[#f5f0e8] rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm border border-amber-200">
-                <div className="w-10 h-10 bg-[#1a7a4a]/10 rounded-full flex items-center justify-center mb-2">
-                  <cat.icon className="w-5 h-5 text-[#1a7a4a]" />
-                </div>
-                <span className="text-xs font-bold text-[#1a3a2a] text-center whitespace-pre-line leading-tight">{cat.label}</span>
-              </div>
-            )}
-          />
 
           <h2 className="text-2xl font-black text-[#1a3a2a] mb-4 text-center">Our partners</h2>
           <PartnerLogos className="mb-14" />
@@ -136,8 +198,12 @@ export default function PartnersPage() {
             </p>
           </div>
 
-          <div className="max-w-3xl mx-auto mb-10">
+          <div className="grid lg:grid-cols-2 gap-8 mb-10 items-start">
             <PartnerApplicationForm />
+            <FirstContactForm
+              heading="Need help?"
+              description="This is the quickest way to tell us more — fill it in below and we'll get in contact with you."
+            />
           </div>
 
           <div className="flex items-center justify-center gap-2 text-sm text-[#6a6a6a] mb-3">

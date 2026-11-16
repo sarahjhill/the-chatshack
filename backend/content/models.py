@@ -246,3 +246,117 @@ class Partner(models.Model):
         verbose_name = "Partner"
         verbose_name_plural = "Partners"
         ordering = ["order", "name"]
+
+
+TIMELINE_ICON_CHOICES = [
+    ("Home", "House"),
+    ("Users", "People"),
+    ("Footprints", "Footprints"),
+    ("Tent", "Tent"),
+    ("HandHeart", "Hand & heart"),
+    ("ClipboardList", "Clipboard"),
+    ("Lightbulb", "Lightbulb"),
+    ("Quote", "Quote mark"),
+    ("MapPin", "Map pin"),
+    ("CalendarHeart", "Calendar"),
+    ("Megaphone", "Megaphone"),
+    ("CheckCircle2", "Check circle"),
+]
+
+
+class Announcement(models.Model):
+    """An 'incorporating with...' announcement shown in the sidebar on the
+    Events & Groups page (e.g. Scarborough, Sheffield). Scott can add, edit,
+    reorder or hide these himself in admin - no developer needed."""
+
+    place = models.CharField(max_length=100, help_text="e.g. 'Scarborough'.")
+    status = models.CharField(
+        max_length=100,
+        blank=True,
+        default="100% confirmed",
+        help_text="Small label shown above the text, e.g. '100% confirmed'.",
+    )
+    poster = models.ImageField(
+        upload_to="announcements/",
+        blank=True,
+        null=True,
+        help_text="The announcement poster/graphic shown above the text.",
+    )
+    body = models.TextField(help_text="The announcement text.")
+    order = models.PositiveIntegerField(default=0, help_text="Lower numbers show first.")
+    is_active = models.BooleanField(
+        default=True, help_text="Untick to hide this announcement from the site without deleting it."
+    )
+
+    def __str__(self):
+        return self.place
+
+    class Meta:
+        verbose_name = "Announcement"
+        verbose_name_plural = "Announcements"
+        ordering = ["order", "place"]
+
+
+class TimelineStop(models.Model):
+    """One entry in the 'A Week With The ChatShack' timeline on the Events
+    & Groups page. Scott can add, edit, reorder or hide these himself in
+    admin - no developer needed."""
+
+    tag = models.CharField(max_length=150, help_text="e.g. 'Every Monday evening'.")
+    title = models.CharField(max_length=200)
+    icon = models.CharField(max_length=30, choices=TIMELINE_ICON_CHOICES, default="Home")
+    location = models.CharField(max_length=200, blank=True)
+    body = models.TextField(help_text="The main description for this entry.")
+    link_label = models.CharField(
+        max_length=100, blank=True, help_text="e.g. 'More about our outreach'. Leave blank for no link."
+    )
+    link_url = models.CharField(max_length=300, blank=True, help_text="e.g. /homeless-outreach or https://...")
+    video = models.FileField(
+        upload_to="events/videos/",
+        blank=True,
+        null=True,
+        help_text="Optional short video (e.g. a walk-through). Most entries won't need one.",
+    )
+    video_poster = models.ImageField(
+        upload_to="events/videos/",
+        blank=True,
+        null=True,
+        help_text="A still image shown before the video plays. Only needed if a video is set above.",
+    )
+    video_label = models.CharField(
+        max_length=200,
+        blank=True,
+        help_text="Caption shown next to the video, e.g. 'Watch our walk-through'.",
+    )
+    order = models.PositiveIntegerField(default=0, help_text="Lower numbers show first.")
+    is_active = models.BooleanField(
+        default=True, help_text="Untick to hide this entry from the site without deleting it."
+    )
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        verbose_name = "Timeline entry"
+        verbose_name_plural = "Timeline entries (A Week With The ChatShack)"
+        ordering = ["order", "title"]
+
+
+class TimelineImage(models.Model):
+    """A photo/poster shown inside one timeline entry - most entries have
+    one, some (like the Tuesday groups) have several."""
+
+    stop = models.ForeignKey(TimelineStop, on_delete=models.CASCADE, related_name="images")
+    image = models.ImageField(upload_to="events/timeline/")
+    alt = models.CharField(
+        max_length=200, blank=True, help_text="Short description of the photo, for accessibility."
+    )
+    order = models.PositiveIntegerField(default=0)
+
+    def __str__(self):
+        return f"{self.stop} - image {self.order}"
+
+    class Meta:
+        verbose_name = "Timeline photo"
+        verbose_name_plural = "Timeline photos"
+        ordering = ["stop", "order"]

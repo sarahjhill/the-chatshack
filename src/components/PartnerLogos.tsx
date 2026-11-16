@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Coffee, ExternalLink } from "lucide-react";
 import Marquee from "@/components/Marquee.tsx";
+import RichText from "@/components/RichText.tsx";
 
 // The partners shown in the sliding logo row (Partners & Resources page and homepage).
 // Scott can add, edit, reorder or hide partners himself in the Django admin -
@@ -92,6 +93,14 @@ const FALLBACK_PARTNERS: Partner[] = [
     intro:
       "A suicide prevention and mental health support service, working alongside B.E.M. and P.A.I.N - a safe harbour for brighter tomorrows.",
   },
+  {
+    name: "RoomC",
+    logo: "/images/partners/roomc.webp",
+    url: "https://roomc.app",
+    linkLabel: "roomc.app",
+    intro:
+      "An all-in-one housing management and listing platform helping operators manage properties, residents, payments and available beds - connecting families, caseworkers and agencies with housing providers worldwide. Founded by Danielle Robinson.",
+  },
 ];
 
 function PartnerCard({ partner, hidden }: { partner: Partner; hidden: boolean }) {
@@ -120,7 +129,7 @@ function PartnerCard({ partner, hidden }: { partner: Partner; hidden: boolean })
           )}
         </div>
       </div>
-      <p className="text-sm text-[#4a4a4a] leading-snug whitespace-normal">{partner.intro}</p>
+      <RichText html={partner.intro} className="text-sm text-[#4a4a4a] leading-snug whitespace-normal" />
     </>
   );
 

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import {
@@ -12,12 +12,34 @@ import {
   Lightbulb,
   Quote,
   MapPin,
+  Megaphone,
+  CheckCircle2,
 } from "lucide-react";
 import PageHero from "@/components/PageHero.tsx";
 import PageMeta from "@/components/PageMeta.tsx";
+import RichText from "@/components/RichText.tsx";
 import { usePageContent } from "@/lib/pageContent.ts";
 import PosterLightbox from "@/components/PosterLightbox.tsx";
 import RegisterInterestModal from "@/components/RegisterInterestModal.tsx";
+
+const API_URL = import.meta.env.VITE_API_URL as string | undefined;
+
+// Lets a backend entry say which icon to use by name (e.g. "Home") rather
+// than the frontend having to know about the admin at all.
+const ICON_MAP: Record<string, typeof Home> = {
+  Home,
+  Users,
+  Footprints,
+  Tent,
+  HandHeart,
+  ClipboardList,
+  Lightbulb,
+  Quote,
+  MapPin,
+  CalendarHeart,
+  Megaphone,
+  CheckCircle2,
+};
 
 // Hero background photo for this page. Replace with a real photo (keep the
 // same file name) and it updates here automatically.
@@ -26,19 +48,26 @@ const HERO_IMAGE = "/images/events/events-hero.jpg";
 type TimelineStop = {
   tag: string;
   title: string;
-  icon: typeof Home;
+  icon: string;
   body: string;
   images: { src: string; alt: string }[];
-  link?: { to: string; label: string };
+  link?: { to: string; label: string } | null;
   location?: string;
-  video?: { src: string; poster: string; label: string };
+  video?: { src: string; poster: string; label: string } | null;
 };
 
-const TIMELINE: TimelineStop[] = [
+type Announcement = {
+  place: string;
+  status: string;
+  poster: { src: string; alt: string };
+  body: string;
+};
+
+const TIMELINE_FALLBACK: TimelineStop[] = [
   {
     tag: "Every Monday evening",
     title: "Homeless Mental Health Support Team",
-    icon: Home,
+    icon: "Home",
     body: "Our outreach team is out in Cardiff city centre every Monday evening, giving advice and support to the most vulnerable. If you'd like to help us out, or feel your own homeless service could use us, get in touch.",
     images: [{ src: "/images/events/homeless-monday-poster.webp", alt: "Homeless Mental Health Support Team - every Monday evening poster" }],
     link: { to: "/homeless-outreach", label: "More about our outreach" },
@@ -46,7 +75,7 @@ const TIMELINE: TimelineStop[] = [
   {
     tag: "Every Tuesday, 6.30pm – 8.30pm",
     title: "In-person groups — alternating Men's & Women's",
-    icon: Users,
+    icon: "Users",
     location: "Community Space, upstairs in Tesco Extra Gabalfa",
     video: {
       src: "/videos/tesco-community-space-walkthrough.mp4",
@@ -64,11 +93,13 @@ const TIMELINE: TimelineStop[] = [
   {
     tag: "Other Tuesdays in the month",
     title: "Community Walk & Talk",
-    icon: Footprints,
+    icon: "Footprints",
     body: "On any other Tuesday available that month, we bring the whole community together for a Walk & Talk Event. These are priceless — they build more connections than the groups alone, and we invite some of our partners along to explain how they can help you.",
     images: [{ src: "/images/events/community-walk-talk-poster.webp", alt: "Community Walk 'n' Talk event poster — open to all" }],
   },
 ];
+
+const TIMELINE_ACCENTS = ["#1a7a4a", "#4a7ebf", "#e07b39"];
 
 const GALLERY = [
   { src: "/images/events/world-mental-health-day-poster.webp", alt: "World Mental Health Day poster — We are here for you, when you need us" },
@@ -77,10 +108,82 @@ const GALLERY = [
   { src: "/images/events/events-group-photo-3.webp", alt: "Members sharing a coloring session together at The ChatShack" },
 ];
 
+const ANNOUNCEMENTS_FALLBACK: Announcement[] = [
+  {
+    place: "Scarborough",
+    status: "100% confirmed",
+    poster: { src: "/images/events/scarborough-announcement.webp", alt: "Scarborough is coming — The ChatShack is incorporating with Help In Crisis Scarborough" },
+    body: "The ChatShack is incorporating with Help In Crisis Scarborough, bringing our free, peer-led support to Scarborough and the surrounding areas.",
+  },
+  {
+    place: "Sheffield",
+    status: "100% confirmed",
+    poster: { src: "/images/events/sheffield-announcement.webp", alt: "Sheffield is coming — The ChatShack is incorporating with Homeless And Missing People" },
+    body: "The ChatShack is incorporating with Homeless And Missing People, a valuable resource bringing our support to Sheffield and South Yorkshire.",
+  },
+];
+
+// Both of these try the live API first - so Scott's admin edits to
+// Announcements and the weekly timeline show up on the site - and fall
+// back to the lists above if the backend isn't reachable (not deployed
+// yet, or briefly down), so this never breaks.
+async function fetchAnnouncements(): Promise<Announcement[] | null> {
+  if (!API_URL) return null;
+  try {
+    const res = await fetch(`${API_URL}/api/announcements/`, { cache: "no-store" });
+    if (!res.ok) return null;
+    const data: Announcement[] = await res.json();
+    if (!Array.isArray(data) || data.length === 0) return null;
+    // If admin hasn't uploaded a poster for this one yet, keep showing the
+    // site's existing poster (matched by place) rather than no image at all.
+    return data.map((a) => {
+      if (a.poster?.src) return a;
+      const fallback = ANNOUNCEMENTS_FALLBACK.find((f) => f.place === a.place);
+      return fallback ? { ...a, poster: fallback.poster } : a;
+    });
+  } catch {
+    return null;
+  }
+}
+
+async function fetchTimeline(): Promise<TimelineStop[] | null> {
+  if (!API_URL) return null;
+  try {
+    const res = await fetch(`${API_URL}/api/timeline/`, { cache: "no-store" });
+    if (!res.ok) return null;
+    const data: TimelineStop[] = await res.json();
+    if (!Array.isArray(data) || data.length === 0) return null;
+    // Same idea - keep the existing photos (matched by title) for any entry
+    // that doesn't have admin-uploaded photos yet.
+    return data.map((stop) => {
+      if (stop.images?.length > 0) return stop;
+      const fallback = TIMELINE_FALLBACK.find((f) => f.title === stop.title);
+      return fallback ? { ...stop, images: fallback.images } : stop;
+    });
+  } catch {
+    return null;
+  }
+}
+
 export default function EventsPage() {
   const content = usePageContent("events");
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
   const [showRegisterInterest, setShowRegisterInterest] = useState(false);
+  const [announcements, setAnnouncements] = useState<Announcement[]>(ANNOUNCEMENTS_FALLBACK);
+  const [timeline, setTimeline] = useState<TimelineStop[]>(TIMELINE_FALLBACK);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchAnnouncements().then((data) => {
+      if (!cancelled && data) setAnnouncements(data);
+    });
+    fetchTimeline().then((data) => {
+      if (!cancelled && data) setTimeline(data);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <div className="min-h-screen">
@@ -96,62 +199,90 @@ export default function EventsPage() {
         subtitle={content.hero?.subtitle || "Real people, real support — every week, in person, no judgement."}
       />
 
-      {/* Intro */}
+      {/* Announcements sidebar + main content (intro + timeline) */}
       <section className="bg-white py-14">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <p className="text-[#4a4a4a] text-lg leading-relaxed">
-            Here at The ChatShack, we always try to provide as many different types of groups as we
-            can, for the men, and for the ladies. It's an absolute impossibility to say exactly what
-            we'll be doing 100% of the time between now and Christmas — because every group looks a
-            little different, and that's exactly the point. Below is how it all fits together: how the
-            groups run, when they're on, and how varied each one can be.
-          </p>
-        </div>
-      </section>
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="grid md:grid-cols-3 gap-10 items-start">
+            <aside className="md:col-span-1">
+              <div className="flex items-center gap-2 mb-5">
+                <Megaphone className="w-5 h-5 text-[#1a7a4a]" />
+                <h2 className="text-xl font-black text-[#1a3a2a]">Announcements</h2>
+              </div>
+              <div className="space-y-6">
+                {announcements.map((a) => (
+                  <div key={a.place} className="bg-[#f5f0e8] rounded-2xl p-4 border border-amber-100">
+                    {a.poster?.src && (
+                      <button
+                        type="button"
+                        onClick={() => setLightbox(a.poster)}
+                        className="block w-full rounded-xl overflow-hidden border border-amber-200 hover:border-[#1a7a4a] transition-colors mb-3 focus:outline-none focus:ring-2 focus:ring-[#1a7a4a]"
+                      >
+                        <img src={a.poster.src} alt={a.poster.alt} className="w-full h-auto" loading="lazy" />
+                      </button>
+                    )}
+                    <p className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-[#1a7a4a] mb-1">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      {a.place} — {a.status}
+                    </p>
+                    <RichText html={a.body} className="text-sm text-[#4a4a4a] leading-snug" />
+                  </div>
+                ))}
+              </div>
+            </aside>
 
-      {/* Timeline */}
-      <section className="bg-[#f5f0e8] py-16">
-        <div className="max-w-5xl mx-auto px-4">
-          <h2 className="text-center text-2xl md:text-3xl font-black text-[#1a3a2a] mb-2">
-            A Week With The ChatShack
-          </h2>
-          <p className="text-center text-[#4a4a4a] mb-14">Here's the rhythm — week in, week out.</p>
+            <div className="md:col-span-2">
+              <p className="text-[#1a3a2a] text-xl font-bold leading-snug mb-3">
+                Here at The ChatShack, we always try to provide as many different types of groups as we
+                can, for the men, and for the ladies.
+              </p>
+              <p className="text-[#4a4a4a] text-lg leading-relaxed mb-10">
+                It's an absolute impossibility to say exactly what we'll be doing 100% of the time
+                between now and Christmas — because every group looks a little different, and that's
+                exactly the point. Below is how it all fits together: how the groups run, when they're
+                on, and how varied each one can be.
+              </p>
 
-          <div className="relative">
-            {/* The connecting line */}
-            <div
-              className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-[#1a7a4a]/25 -translate-x-1/2"
-              aria-hidden="true"
-            />
-            <div
-              className="md:hidden absolute left-6 top-0 bottom-0 w-0.5 bg-[#1a7a4a]/25"
-              aria-hidden="true"
-            />
+              <h2 className="text-2xl md:text-3xl font-black text-[#1a3a2a] mb-2">
+                A Week With The ChatShack
+              </h2>
+              <p className="text-[#4a4a4a] mb-14">Here's the rhythm — week in, week out.</p>
 
-            <div className="space-y-12 md:space-y-20">
-              {TIMELINE.map((stop, i) => {
-                const Icon = stop.icon;
-                const reverse = i % 2 === 1;
-                return (
-                  <motion.div
-                    key={stop.title}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-80px" }}
-                    transition={{ duration: 0.55, ease: "easeOut" }}
-                    className={`relative md:flex items-start gap-10 ${reverse ? "md:flex-row-reverse" : ""}`}
-                  >
-                    {/* Node icon */}
-                    <div className="absolute left-6 md:left-1/2 -translate-x-1/2 top-0 w-12 h-12 rounded-full bg-[#1a7a4a] border-4 border-[#f5f0e8] flex items-center justify-center shadow-md z-10">
-                      <Icon className="w-5 h-5 text-white" />
-                    </div>
+              <div className="relative">
+                {/* The connecting line */}
+                <div
+                  className="absolute left-6 top-2 bottom-2 w-0.5 bg-gradient-to-b from-[#1a7a4a]/40 via-[#1a7a4a]/25 to-transparent"
+                  aria-hidden="true"
+                />
 
-                    {/* Content card */}
-                    <div className="pl-20 md:pl-0 md:w-1/2">
-                      <div className={`bg-white rounded-2xl p-6 shadow-sm border border-amber-100 ${reverse ? "md:mr-10" : "md:ml-10"}`}>
-                        <p className="text-[#1a7a4a] font-bold text-sm uppercase tracking-wide mb-1">
-                          {stop.tag}
-                        </p>
+                <div className="space-y-8">
+                  {timeline.map((stop, i) => {
+                    const Icon = ICON_MAP[stop.icon] ?? Home;
+                    const accent = TIMELINE_ACCENTS[i % TIMELINE_ACCENTS.length];
+                    return (
+                      <motion.div
+                        key={stop.title}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-60px" }}
+                        transition={{ duration: 0.5, ease: "easeOut", delay: i * 0.05 }}
+                        className="relative pl-20"
+                      >
+                        {/* Node icon */}
+                        <div
+                          className="absolute left-0 top-0 w-12 h-12 rounded-full border-4 border-white flex items-center justify-center shadow-md z-10"
+                          style={{ backgroundColor: accent }}
+                        >
+                          <Icon className="w-5 h-5 text-white" />
+                        </div>
+
+                        {/* Content card */}
+                        <div
+                          className="group bg-white rounded-2xl p-6 shadow-sm border border-amber-100 border-l-4 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
+                          style={{ borderLeftColor: accent }}
+                        >
+                          <p className="inline-flex font-bold text-xs uppercase tracking-wide mb-2 px-2.5 py-1 rounded-full" style={{ color: accent, backgroundColor: `${accent}1a` }}>
+                            {stop.tag}
+                          </p>
                         <h3 className="text-xl font-black text-[#1a3a2a] mb-3">{stop.title}</h3>
                         {stop.location && (
                           <p className="flex items-start gap-1.5 text-sm font-bold text-[#1a3a2a] mb-3">
@@ -159,7 +290,7 @@ export default function EventsPage() {
                             {stop.location}
                           </p>
                         )}
-                        <p className="text-[#4a4a4a] mb-4">{stop.body}</p>
+                        <RichText html={stop.body} className="text-[#4a4a4a] mb-4" />
 
                         {stop.video && (
                           <figure className="mb-4">
@@ -198,11 +329,12 @@ export default function EventsPage() {
                             {stop.link.label} →
                           </Link>
                         )}
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </div>
