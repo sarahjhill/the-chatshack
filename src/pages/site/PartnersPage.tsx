@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Users, Brain, Stethoscope, Activity, Dumbbell, Home, Banknote, RefreshCw, UsersRound, ShieldCheck, ExternalLink, AlertTriangle } from "lucide-react";
+import { Users, Brain, Stethoscope, Activity, Dumbbell, Home, Banknote, RefreshCw, UsersRound, ShieldCheck, ExternalLink } from "lucide-react";
+import EmergencyCallButtons from "@/components/EmergencyCallButtons.tsx";
 import PartnerApplicationForm from "@/components/PartnerApplicationForm.tsx";
 import FirstContactForm from "@/components/FirstContactForm.tsx";
 import PageHero from "@/components/PageHero.tsx";
@@ -65,35 +66,7 @@ export default function PartnersPage() {
                 <h3 className="font-black text-[#1a3a2a] mb-4">Resources</h3>
                 <ul className="space-y-4">
                   <li>
-                    <a
-                      href="https://bem-crisis.app/express"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-start gap-3"
-                    >
-                      <img
-                        src="/images/partners/behind-every-mask.webp"
-                        alt=""
-                        className="w-10 h-10 rounded-full object-cover bg-white border border-amber-200 flex-shrink-0"
-                      />
-                      <span>
-                        <span className="block font-bold text-[#1a3a2a] group-hover:underline">
-                          Draw, colour and tell us how you feel
-                        </span>
-                        <span className="text-sm text-[#4a4a4a] inline-flex items-center gap-1">
-                          bem-crisis.app <ExternalLink className="w-3 h-3" />
-                        </span>
-                      </span>
-                    </a>
-                    <a
-                      href="https://bem-crisis.app/emergency"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white rounded-lg p-3 transition-colors"
-                    >
-                      <AlertTriangle className="w-5 h-5 flex-shrink-0" />
-                      <span className="font-black text-sm">Immediate danger — live location alert</span>
-                    </a>
+                    <EmergencyCallButtons />
                   </li>
                   <li>
                     <a

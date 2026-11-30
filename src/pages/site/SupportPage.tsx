@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { MessageCircle, AlertTriangle, ArrowRight, Ear, HeartHandshake, UserCheck, Sparkles, HelpCircle } from "lucide-react";
+import { MessageCircle, ArrowRight, Ear, HeartHandshake, UserCheck, Sparkles, HelpCircle } from "lucide-react";
+import EmergencyCallButtons from "@/components/EmergencyCallButtons.tsx";
 import PageHero from "@/components/PageHero.tsx";
 import FirstContactForm from "@/components/FirstContactForm.tsx";
 import { usePageContent, useSiteSettings, block, items } from "@/lib/pageContent.ts";
@@ -8,9 +9,6 @@ import PageMeta from "@/components/PageMeta.tsx";
 
 // The ChatShack's WhatsApp group invite link.
 const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/G5oj1lwMDH036DwoIPiKq7?mode=gi_t";
-
-// External crisis service - live location sharing for anyone in immediate danger.
-const EMERGENCY_LOCATION_URL = "https://bem-crisis.app/emergency";
 
 // Hero background photo for this page. Replace public/images/support-hero.jpg
 // with a real photo (keep the same file name) and it updates here automatically.
@@ -225,15 +223,7 @@ export default function SupportPage() {
               </a>
             </div>
 
-            <a
-              href={EMERGENCY_LOCATION_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white rounded-xl p-5 md:w-1/2 transition-colors"
-            >
-              <AlertTriangle className="w-8 h-8 flex-shrink-0" />
-              <span className="font-black text-lg">Immediate danger — live location alert</span>
-            </a>
+            <EmergencyCallButtons className="md:w-1/2" />
           </div>
 
           <div className="text-center">

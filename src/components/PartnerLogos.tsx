@@ -62,14 +62,6 @@ const FALLBACK_PARTNERS: Partner[] = [
     intro: "Hosts our Tuesday evening groups in the Community Space upstairs. Come along for a coffee, some food and a chat.",
   },
   {
-    name: "Behind Every Mask (B.E.M.)",
-    logo: "/images/partners/behind-every-mask.webp",
-    url: "https://bem-crisis.app/emergency",
-    linkLabel: "bem-crisis.app",
-    intro:
-      "A crisis referral and wellbeing app connecting people of any age, anywhere in the world, with support. Compassion without judgement.",
-  },
-  {
     name: "Many Downs, Time to Get Up",
     logo: "/images/partners/many-downs.webp",
     url: "https://www.facebook.com/photo/?fbid=749484210552232&set=a.412773190890004",
@@ -84,14 +76,6 @@ const FALLBACK_PARTNERS: Partner[] = [
     linkLabel: "Visit website",
     intro:
       "A support and advocacy network standing up for people who've been let down by the systems meant to protect them.",
-  },
-  {
-    name: "Harmony Harbour UK",
-    logo: "/images/partners/harmony-harbour.webp",
-    url: "https://www.harmonyharbour.co.uk",
-    linkLabel: "harmonyharbour.co.uk",
-    intro:
-      "A suicide prevention and mental health support service, working alongside B.E.M. and P.A.I.N - a safe harbour for brighter tomorrows.",
   },
   {
     name: "RoomC",

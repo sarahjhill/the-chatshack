@@ -11,7 +11,6 @@ import {
   Smile,
   PoundSterling,
   User,
-  AlertTriangle,
   CheckCircle,
   ArrowRight,
   Brain,
@@ -25,11 +24,9 @@ import {
 } from "lucide-react";
 import PageMeta from "@/components/PageMeta.tsx";
 import PartnerLogos from "@/components/PartnerLogos.tsx";
+import EmergencyCallButtons from "@/components/EmergencyCallButtons.tsx";
 
 const HERO_IMAGE = "/images/hero-image.jpg";
-
-// External crisis service - live location sharing for anyone in immediate danger.
-const EMERGENCY_LOCATION_URL = "https://bem-crisis.app/emergency";
 
 // Fixed visual metadata (icons/colors) for each list item. These stay in code
 // so the CMS only ever edits text, never layout/icons/colors - the look never
@@ -397,20 +394,7 @@ export default function HomePage() {
 
             <div className="space-y-4">
               {/* Emergency callout */}
-              <a
-                href={EMERGENCY_LOCATION_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-red-600 hover:bg-red-700 text-white rounded-xl p-5 flex items-center gap-3 transition-colors"
-              >
-                <AlertTriangle className="w-8 h-8 flex-shrink-0" />
-                <div>
-                  <p className="font-black text-lg">Immediate danger — live location alert</p>
-                  <p className="text-white/90 text-sm mt-1">
-                    {crisis.emergencyNumber} {crisis.emergencyNote}
-                  </p>
-                </div>
-              </a>
+              <EmergencyCallButtons />
 
               {/* Signpost visual */}
               <div className="bg-white/90 backdrop-blur-sm rounded-xl p-5 border border-white/20">
