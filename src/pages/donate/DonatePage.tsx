@@ -155,6 +155,21 @@ const trustBadges = [
 
 const donationAmounts = [5, 10, 25, 50];
 
+// "Buy a Brew" - a separate, lighter-touch donation option: buy a specific
+// drink or meal deal for someone at The ChatShack. This hands off to our
+// standalone Cup & Bite donation app (a different checkout to the Stripe
+// flow used elsewhere on this page), since that's where the real payment
+// happens.
+const CUP_AND_BITE_URL = "https://chatshack-cup-and-bite.lovable.app/";
+
+const cupAndBiteItems = [
+  { emoji: "\u{1F375}", name: "Tea", text: "A warm cuppa and a moment to sit.", price: "£2.00" },
+  { emoji: "\u2615", name: "Coffee", text: "A proper coffee to start a chat.", price: "£2.50" },
+  { emoji: "\u{1F964}", name: "Soft drink", text: "Something cold and fizzy.", price: "£1.50" },
+  { emoji: "\u{1F4A7}", name: "Water", text: "A bottle of water, simple and kind.", price: "£1.00" },
+  { emoji: "\u{1F96A}", name: "Meal deal", text: "Sandwich, snack and a drink.", price: "£4.50" },
+];
+
 // ---- Count-up hook (respects prefers-reduced-motion) ---------------------
 function useCountUp(target: number, active: boolean) {
   const [value, setValue] = useState(0);
@@ -652,6 +667,43 @@ export default function DonatePage() {
             >
               SEE WHERE IT GOES
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* BUY A BREW */}
+      <section className="bg-white py-16 border-b border-[#e7ddc9]">
+        <div className="max-w-7xl mx-auto px-4">
+          <p className="text-amber-800 font-bold text-sm uppercase tracking-wide mb-2 text-center">
+            A quick, lovely little lift for someone's day.
+          </p>
+          <h2 className="text-2xl md:text-3xl font-black text-[#1a3a2a] mb-3 text-center">
+            Buy a Brew
+          </h2>
+          <p className="text-[#4a4a4a] max-w-2xl mx-auto mb-10 text-center">
+            Buy a drink or a meal deal for someone at The ChatShack — we collect it and hand it
+            straight to someone who needs it. Choose one below to donate via our Buy a Brew page.
+          </p>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {cupAndBiteItems.map((item) => (
+              <a
+                key={item.name}
+                href={CUP_AND_BITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white rounded-2xl border border-amber-200 hover:border-[#1a7a4a] p-5 flex flex-col text-center transition-colors"
+              >
+                <div className="text-3xl mb-3">{item.emoji}</div>
+                <h3 className="font-black text-sm text-[#1a3a2a] mb-2">{item.name}</h3>
+                <p className="text-xs text-[#4a4a4a] flex-1 mb-4">{item.text}</p>
+                <div className="font-black text-[#1a7a4a] mb-3">{item.price}</div>
+                <span className="inline-flex items-center justify-center gap-1.5 bg-[#1a7a4a] hover:bg-[#15613a] text-white font-bold text-xs px-4 py-2.5 rounded-full transition-colors">
+                  <Heart className="w-3.5 h-3.5" />
+                  Donate
+                </span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
