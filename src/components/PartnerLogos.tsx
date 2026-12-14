@@ -79,6 +79,7 @@ const FALLBACK_PARTNERS: Partner[] = [
   },
   {
     name: "Help In Crisis",
+    logo: "/images/partners/help-in-crisis.webp",
     url: "https://www.facebook.com/groups/2036227833776027",
     linkLabel: "Facebook group",
     intro:
