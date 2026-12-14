@@ -28,6 +28,7 @@ import {
 import PageMeta from "@/components/PageMeta.tsx";
 import PartnerLogos from "@/components/PartnerLogos.tsx";
 import { getJsonFromApi, postJsonToApi } from "@/lib/api.ts";
+import { CUP_AND_BITE_URL, cupAndBiteItems } from "@/lib/cupAndBite.ts";
 
 // ---- Placeholder content -------------------------------------------------
 // Everything below is clearly marked as a placeholder. Swap in real figures,
@@ -154,21 +155,6 @@ const trustBadges = [
 ];
 
 const donationAmounts = [5, 10, 25, 50];
-
-// "Buy a Brew" - a separate, lighter-touch donation option: buy a specific
-// drink or meal deal for someone at The ChatShack. This hands off to our
-// standalone Cup & Bite donation app (a different checkout to the Stripe
-// flow used elsewhere on this page), since that's where the real payment
-// happens.
-const CUP_AND_BITE_URL = "https://chatshack-cup-and-bite.lovable.app/";
-
-const cupAndBiteItems = [
-  { emoji: "\u{1F375}", name: "Tea", text: "A warm cuppa and a moment to sit.", price: "£2.00" },
-  { emoji: "\u2615", name: "Coffee", text: "A proper coffee to start a chat.", price: "£2.50" },
-  { emoji: "\u{1F964}", name: "Soft drink", text: "Something cold and fizzy.", price: "£1.50" },
-  { emoji: "\u{1F4A7}", name: "Water", text: "A bottle of water, simple and kind.", price: "£1.00" },
-  { emoji: "\u{1F96A}", name: "Meal deal", text: "Sandwich, snack and a drink.", price: "£4.50" },
-];
 
 // ---- Count-up hook (respects prefers-reduced-motion) ---------------------
 function useCountUp(target: number, active: boolean) {

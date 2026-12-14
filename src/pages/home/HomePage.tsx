@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import PageMeta from "@/components/PageMeta.tsx";
 import PartnerLogos from "@/components/PartnerLogos.tsx";
+import { CUP_AND_BITE_URL, cupAndBiteItems } from "@/lib/cupAndBite.ts";
 import EmergencyCallButtons from "@/components/EmergencyCallButtons.tsx";
 
 const HERO_IMAGE = "/images/hero-image.jpg";
@@ -447,10 +448,26 @@ export default function HomePage() {
               </Link>
             </div>
             <div className="bg-[#1a2e1a] rounded-2xl p-8 flex flex-col justify-center text-white min-h-[240px]">
-              <p className="font-black text-2xl md:text-3xl text-amber-400 leading-tight">{community.quoteLine1}</p>
-              <p className="font-black text-2xl md:text-3xl text-white leading-tight">{community.quoteLine2}</p>
-              <p className="font-black text-2xl md:text-3xl text-amber-400 leading-tight">{community.quoteLine3}</p>
-              <p className="text-white/60 mt-4 text-sm italic">{community.quote}</p>
+              <h3 className="font-black text-2xl text-amber-400 leading-tight mb-1">Buy a Brew</h3>
+              <p className="text-white/70 text-sm mb-5">
+                Buy a drink or meal deal for someone at The ChatShack — quick, and a lovely little
+                lift for someone's day.
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {cupAndBiteItems.map((item) => (
+                  <a
+                    key={item.name}
+                    href={CUP_AND_BITE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-white/10 hover:bg-white/20 border border-white/20 hover:border-amber-400 rounded-xl p-3 flex flex-col items-center text-center transition-colors"
+                  >
+                    <span className="text-xl mb-1">{item.emoji}</span>
+                    <span className="font-bold text-xs">{item.name}</span>
+                    <span className="text-amber-400 font-black text-xs mt-0.5">{item.price}</span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
