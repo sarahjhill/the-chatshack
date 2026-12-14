@@ -1,35 +1,44 @@
-import { AlertTriangle, Phone } from "lucide-react";
+import { HandHelping, MessageCircle } from "lucide-react";
 
-// Direct emergency contact buttons shown across the site (Home, Support,
-// Contact, Partners & Resources). We used to hand people off to a
-// third-party crisis service's live-location page here; per Scott/Sarah,
-// this now just prompts a direct phone call instead - 999 for a
-// life-threatening emergency, 111 (NHS, free, 24/7) for urgent but
-// non-life-threatening help. `tel:` links open the phone dialer on mobile;
-// on a computer they'll depend on the browser/OS having a calling app set up.
+// Direct crisis contact buttons shown across the site (Home, Support,
+// Contact, Partners & Resources). These hand off to our standalone
+// "thechatshack.lovable.app" crisis-contact tool - not a 999/emergency
+// service - so we always keep a plain-text reminder underneath to call 999
+// for a genuine emergency, matching the wording used on that tool's own
+// pages.
+const GET_HELP_URL = "https://thechatshack.lovable.app/get-help";
+const CONTACT_US_URL = "https://thechatshack.lovable.app/";
+
 export default function EmergencyCallButtons({ className = "" }: { className?: string }) {
   return (
     <div className={`space-y-3 ${className}`}>
       <a
-        href="tel:999"
+        href={GET_HELP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         className="flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white rounded-xl p-5 transition-colors"
       >
-        <AlertTriangle className="w-8 h-8 flex-shrink-0" />
+        <HandHelping className="w-8 h-8 flex-shrink-0" />
         <div>
-          <p className="font-black text-lg">Life in danger? Call 999</p>
-          <p className="text-white/90 text-sm mt-1">Or go to your nearest A&amp;E department.</p>
+          <p className="font-black text-lg">Get Help Now</p>
+          <p className="text-white/90 text-sm mt-1">Tell us where you are and we'll call you back.</p>
         </div>
       </a>
       <a
-        href="tel:111"
+        href={CONTACT_US_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         className="flex items-center gap-3 bg-[#1a7a4a] hover:bg-[#156039] text-white rounded-xl p-5 transition-colors"
       >
-        <Phone className="w-7 h-7 flex-shrink-0" />
+        <MessageCircle className="w-7 h-7 flex-shrink-0" />
         <div>
-          <p className="font-black text-lg">Urgent but not life-threatening? Call 111</p>
-          <p className="text-white/90 text-sm mt-1">NHS 111 is free, 24/7, and can advise or arrange support.</p>
+          <p className="font-black text-lg">Ways to Contact Us</p>
+          <p className="text-white/90 text-sm mt-1">See every way to get in touch with The ChatShack.</p>
         </div>
       </a>
+      <p className="text-xs text-[#6a6a6a] text-center">
+        In immediate danger? Call <a href="tel:999" className="font-bold underline">999</a> instead.
+      </p>
     </div>
   );
 }
