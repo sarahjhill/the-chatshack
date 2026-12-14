@@ -62,20 +62,27 @@ const FALLBACK_PARTNERS: Partner[] = [
     intro: "Hosts our Tuesday evening groups in the Community Space upstairs. Come along for a coffee, some food and a chat.",
   },
   {
-    name: "Many Downs, Time to Get Up",
-    logo: "/images/partners/many-downs.webp",
-    url: "https://www.facebook.com/photo/?fbid=749484210552232&set=a.412773190890004",
+    name: "Holistic Therapies Body & Mind",
+    logo: "/images/partners/holistic-therapies.webp",
+    url: "https://www.facebook.com/Holistictherapiesbodyandmind",
     linkLabel: "Facebook",
     intro:
-      "A Cardiff mental health and suicide prevention community group: tackling stigma, signposting, support and events.",
+      "The ChatShack's in-house/resident therapist, offering holistic therapies for body, mind and spirit alongside our peer support.",
   },
   {
-    name: "People Against Intentional Neglect (P.A.I.N)",
-    logo: "/images/partners/pain.webp",
-    url: "https://www.peopleagainstintentionalneglect.org",
-    linkLabel: "Visit website",
+    name: "The ChatShack Scarborough",
+    logo: "/images/partners/chatshack-scarborough.webp",
+    url: "https://www.facebook.com/groups/1189990336815280",
+    linkLabel: "Facebook group",
     intro:
-      "A support and advocacy network standing up for people who've been let down by the systems meant to protect them.",
+      "Our Scarborough branch, bringing The ChatShack's free, peer-led support to Scarborough and the surrounding areas.",
+  },
+  {
+    name: "Help In Crisis",
+    url: "https://www.facebook.com/groups/2036227833776027",
+    linkLabel: "Facebook group",
+    intro:
+      "A crisis support organisation working closely with us - their Chairman, Darren Benson, is our Vice Chair, and Sarah is Vice Chair on their board too.",
   },
   {
     name: "RoomC",
