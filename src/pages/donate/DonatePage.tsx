@@ -657,6 +657,84 @@ export default function DonatePage() {
         </div>
       </section>
 
+      {/* MARC'S STORY */}
+      <section className="bg-[#f5f0e8] py-16">
+        <div className="max-w-3xl mx-auto px-4">
+          <p className="text-amber-800 font-bold text-sm uppercase tracking-wide mb-2 text-center">
+            Why your donation matters
+          </p>
+          <h2 className="text-2xl md:text-3xl font-black text-[#1a3a2a] mb-8 text-center">
+            "I didn't think anyone would notice if I just stopped turning up."
+          </h2>
+
+          <div className="bg-white rounded-2xl border border-amber-200 p-6 md:p-10">
+            <div className="space-y-4 text-[#3a3a3a]">
+              <p>
+                Marc had lived in Cardiff his whole life. A flat near Gabalfa, a job he'd had for
+                years, a quiet routine — from the outside, nothing looked wrong. But after he lost
+                his job and his relationship ended within the same few months, something in him
+                went quiet too.
+              </p>
+              <p>
+                He stopped answering texts. He told himself he was "just tired." He'd sit in his
+                flat at 11pm with the telly on mute, not really watching it, just needing the light
+                and the noise to feel like company. He didn't have anyone he felt he could call —
+                not because there was no one, but because he couldn't find the words for what was
+                wrong, and he was terrified that if he tried, he'd find out nobody had the time to
+                listen anyway.
+              </p>
+              <p>
+                One Tuesday, a mate who hadn't heard from him in weeks turned up at his door with a
+                leaflet for The ChatShack. No appointment, no waiting list, no judgment — just a
+                room full of people who got it, on a Tuesday evening in a Tesco community space.
+              </p>
+              <p>Marc nearly didn't go in. He stood outside for ten minutes. But he did go in.</p>
+              <p>
+                He didn't say much that first night. He just sat, and listened, and had a coffee
+                that someone else had quietly paid for. Nobody asked him to explain himself. Nobody
+                rushed him.
+              </p>
+              <p>
+                It took weeks, not one conversation, before Marc started to talk — really talk.
+                About the job. About feeling like he'd failed. About the thoughts he'd been having
+                that scared him. And every week, someone was there. Not a clinician with a clipboard
+                and a 50-minute slot. Just people, showing up for him the way he eventually started
+                showing up for others.
+              </p>
+              <p className="font-bold text-[#1a3a2a]">
+                Marc still has hard days. But he has Tuesdays now. He has people who'd notice if he
+                didn't turn up.
+              </p>
+            </div>
+
+            <div className="border-t border-amber-200 mt-6 pt-6 text-center">
+              <p className="font-black text-lg text-[#1a3a2a] mb-2">
+                Nobody should have to face that alone — but for too many people in Cardiff, right
+                now, they are.
+              </p>
+              <p className="text-[#4a4a4a] text-sm mb-6 max-w-xl mx-auto">
+                Your donation is often the only thing standing between someone and that silence:
+                the coffee that opens a conversation, the bus fare that gets someone through the
+                door, the hour of peer support that costs nothing to the person who needs it,
+                because someone else made sure it wouldn't.
+              </p>
+              <a
+                href="#give"
+                className="inline-flex items-center gap-2 bg-amber-700 hover:bg-amber-800 text-white font-bold px-8 py-3.5 rounded-full text-lg transition-colors"
+              >
+                <Heart className="w-5 h-5" />
+                DONATE NOW
+              </a>
+            </div>
+          </div>
+
+          <p className="text-xs italic text-[#6a6a6a] mt-4 text-center">
+            Names and identifying details have been changed to protect privacy — this reflects the
+            kinds of stories we hear every week at The ChatShack.
+          </p>
+        </div>
+      </section>
+
       {/* BUY A BREW */}
       <section className="bg-white py-16 border-b border-[#e7ddc9]">
         <div className="max-w-7xl mx-auto px-4">
